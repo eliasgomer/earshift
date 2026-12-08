@@ -17,7 +17,8 @@
     <link rel="apple-touch-icon" href="/earshift/apple-touch-icon.png" />
   </head>
   <body data-page="home">
-    <div id="root"></div>
+    <!-- Static copy of the iPip badge so crawlers without JS see it; React replaces #root's content on load. -->
+    <div id="root"><a href="https://ipip.fyi/apps/earshift?ref=badge"><img src="https://ipip.fyi/badge/earshift.svg?theme=dark" alt="Earshift on iPip" width="220" height="56"></a></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
