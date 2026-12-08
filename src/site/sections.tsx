@@ -684,8 +684,9 @@ export function BigFooter() {
           <a className="hover:text-fg" href="#top">{t({ de: "Nach oben ↑", en: "Top ↑" })}</a>
         </nav>
       </div>
-      <div className={`${SECTION} mt-12`}>
+      <div className={`${SECTION} mt-12 flex flex-wrap items-center gap-4`}>
         <a href="https://ipip.fyi/apps/earshift?ref=badge"><img src="https://ipip.fyi/badge/earshift.svg?theme=dark" alt="Earshift on iPip" width="220" height="56" /></a>
+        <a href="https://macpip.com/apps/earshift?ref=badge"><img src="https://macpip.com/badge/earshift.svg?theme=dark" alt="Earshift on MacPip" width="204" height="58" /></a>
       </div>
       <p className={`${SECTION} mt-10 max-w-4xl text-xs leading-relaxed text-fg-3`}>
         © 2026 Elias Gomer. {t({
