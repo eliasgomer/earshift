@@ -47,6 +47,17 @@ function Label({ n, children }: { n?: string; children: ReactNode }) {
   );
 }
 
+export function AppStoreBadge({ compact }: { compact?: boolean }) {
+  const t = useT();
+  return (
+    <a href={LINKS.appStore} target="_blank" rel="noopener" data-cursor="App Store" aria-label={t({ de: "Earshift im App Store laden", en: "Download Earshift on the App Store" })}
+      className={`flex shrink-0 items-center rounded-full bg-fg text-ink-0 transition-transform hover:scale-[1.03] ${compact ? "gap-2.5 py-2 pl-2 pr-5" : "gap-3 py-3 pl-3 pr-6"}`}>
+      <img src={`${BASE}img/icon.png`} alt="" className={compact ? "h-8 w-8 rounded-[8px]" : "h-9 w-9 rounded-[9px]"} />
+      <span className="whitespace-nowrap leading-tight"><span className="block font-mono text-[10px] uppercase tracking-widest opacity-60">{t({ de: "Laden im", en: "Download on the" })}</span><span className={`block font-semibold ${compact ? "text-base" : "text-lg"}`}>App Store</span></span>
+    </a>
+  );
+}
+
 const SECTION = "relative mx-auto w-full max-w-[1440px] px-5 sm:px-10";
 
 // ─── hero ────────────────────────────────────────────────────────────────────
@@ -66,9 +77,12 @@ export function Hero({ mode, setMode }: { mode: ModeKey; setMode: SetMode }) {
   return (
     <section ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24">
       <div className="pointer-events-none absolute inset-0 transition-[background] duration-1000" style={{ background: `radial-gradient(70% 60% at 50% 0%, ${MODES[mode].accent}2e, transparent 70%)` }} />
-      <div className={`${SECTION} hero-fade flex items-center justify-between`}>
-        <div className="label">iPhone · iPad · Mac</div>
-        <div className="label hidden sm:block">{t({ de: "Für Bose QuietComfort-Kopfhörer", en: "For Bose QuietComfort headphones" })}</div>
+      <div className={`${SECTION} hero-fade flex items-center justify-between gap-4`}>
+        <div>
+          <div className="label">iPhone · iPad · Mac</div>
+          <div className="label mt-1.5 hidden sm:block">{t({ de: "Für Bose QuietComfort-Kopfhörer", en: "For Bose QuietComfort headphones" })}</div>
+        </div>
+        <Magnetic><AppStoreBadge compact /></Magnetic>
       </div>
       <div className={`${SECTION} hero-title mt-[4vh] flex-1`}>
         <h1 className="font-semibold leading-[0.84] tracking-[-0.06em] text-[clamp(84px,min(19vw,27svh),300px)]">
@@ -564,7 +578,6 @@ export function Privacy() {
 
 export function Pricing() {
   const t = useT();
-  const live = !!LINKS.appStore;
   return (
     <section id="pricing" className="relative py-28 sm:py-40">
       <div className={SECTION}>
@@ -588,12 +601,7 @@ export function Pricing() {
               <li key={x} className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />{x}</li>
             ))}
           </ul>
-          <Magnetic>
-            <a href={live ? LINKS.appStore : "#pricing"} data-cursor={live ? "App Store" : t({ de: "Bald", en: "Soon" })} className="flex items-center gap-3 rounded-full bg-fg py-3 pl-3 pr-6 text-ink-0">
-              <img src={`${BASE}img/icon.png`} alt="" className="h-9 w-9 rounded-[9px]" />
-              <span className="leading-tight"><span className="block font-mono text-[10px] uppercase tracking-widest opacity-60">{live ? t({ de: "Laden im", en: "Download on the" }) : t({ de: "Bald im", en: "Coming soon to the" })}</span><span className="block text-lg font-semibold">App Store</span></span>
-            </a>
-          </Magnetic>
+          <Magnetic><AppStoreBadge /></Magnetic>
         </div>
         <p className="mt-8 text-sm text-fg-3">{t({ de: "Preis in Deutschland inkl. MwSt.; in anderen Ländern legt Apple den Preis in Landeswährung fest. Kauf und Rückerstattung über Apple.", en: "Price in Germany incl. VAT; Apple sets the local price elsewhere. Purchases and refunds are handled by Apple." })}</p>
       </div>
@@ -676,7 +684,10 @@ export function BigFooter() {
           <a className="hover:text-fg" href="#top">{t({ de: "Nach oben ↑", en: "Top ↑" })}</a>
         </nav>
       </div>
-      <p className={`${SECTION} mt-12 max-w-4xl text-xs leading-relaxed text-fg-3`}>
+      <div className={`${SECTION} mt-12`}>
+        <a href="https://ipip.fyi/apps/earshift?ref=badge"><img src="https://ipip.fyi/badge/earshift.svg?theme=dark" alt="Earshift on iPip" width="220" height="56" /></a>
+      </div>
+      <p className={`${SECTION} mt-10 max-w-4xl text-xs leading-relaxed text-fg-3`}>
         © 2026 Elias Gomer. {t({
           de: "Earshift ist eine unabhängige App und steht in keiner Verbindung zur Bose Corporation, wird von ihr weder unterstützt noch gesponsert. Bose und QuietComfort sind Marken der Bose Corporation. Apple, iPhone, iPad, Mac und App Store sind Marken der Apple Inc.",
           en: "Earshift is an independent app and is not affiliated with, endorsed or sponsored by Bose Corporation. Bose and QuietComfort are trademarks of Bose Corporation. Apple, iPhone, iPad, Mac and App Store are trademarks of Apple Inc.",

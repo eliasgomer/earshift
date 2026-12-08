@@ -11,7 +11,7 @@ export const LINKS = {
   datenschutz: `${BASE}datenschutz/`,
   impressum: `${BASE}impressum/`,
   repo: "https://github.com/eliasgomer/earshift",
-  appStore: "",
+  appStore: "https://apps.apple.com/us/app/earshift/id6820235115",
 };
 
 export function LangToggle({ disabled }: { disabled?: boolean }) {
@@ -60,7 +60,7 @@ export function Header({ home, fixedLang, extra }: { home?: boolean; fixedLang?:
           {extra}
           <LangToggle disabled={fixedLang} />
           {home && (
-            <a href="#pricing" className="hidden rounded-full bg-fg px-4 py-1.5 text-sm font-medium text-ink-0 transition-transform hover:scale-[1.03] sm:block">
+            <a href={LINKS.appStore} target="_blank" rel="noopener" className="hidden rounded-full bg-fg px-4 py-1.5 text-sm font-medium text-ink-0 transition-transform hover:scale-[1.03] sm:block">
               {t({ de: "7 Tage gratis", en: "Try free" })}
             </a>
           )}
